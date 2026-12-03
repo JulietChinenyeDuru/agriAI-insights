@@ -7,8 +7,9 @@ AgriAI AI Yield Intelligence for Nigerian Farmers
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React Native](https://img.shields.io/badge/React_Native-0.74-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactnative.dev/)
-[![AWS](https://img.shields.io/badge/AWS-eu--west--2-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](https://aws.amazon.com/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-eu--west--1-FF9900?style=for-the-badge&logo=awslambda&logoColor=white)](https://aws.amazon.com/lambda/)
+[![Backend tests](https://img.shields.io/github/actions/workflow/status/JulietChinenyeDuru/agriAI-insights/test-backend.yml?style=for-the-badge&label=tests)](.github/workflows/test-backend.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 [![Live App](https://img.shields.io/badge/Live_App-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://agriai-insight.netlify.app)
 
 
@@ -26,80 +27,70 @@ Nigerian agriculture employs a substantial share of the national labour force, y
 
 ### How AgriAI Solves It
 
-AgriAI is a Nigeria-first, mobile-first decision support system that puts a yield-prediction model directly into a farmer's hand runnable on a US$60 Android phone, over a 3G connection, in any of Nigeria's six geopolitical zones.
+AgriAI is a Nigeria-first, mobile-first decision support system that puts a yield estimate and planting advice directly into a farmer's hand, designed for low-cost Android phones and slow connections, in any of Nigeria's six geopolitical zones.
+
+> **About the yield engine.** For maize, rice, cassava, yam, sorghum, millet, groundnut and tomato, estimates come from a gradient-boosted model trained on 25 years (1999–2023) of state-level harvest records from [HarvestStat Africa](https://doi.org/10.1038/s41597-025-05001-z). In a year-by-year test (2014–2023, each year predicted only from earlier years) its typical error was **15%**, against **46%** for the original hand-set rules. Every estimate comes with a range that contained the real yield 85% of the time in that test (target 80%). Cocoa and plantain are not in the dataset and still use the original rules. See [Research](#research--academic-context).
 
 | Pain Point                                                  | AgriAI's Response                                                                                          |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Farmers don't know what their land *can* yield              | A POST to `/predict` returns tonnes-per-hectare grounded in regional rainfall × soil × fertilizer × season |
 | No localized agronomic guidance                             | Every prediction returns a context-aware recommendation (e.g. "apply 100–150 kg/ha NPK", "switch season")  |
-| Extension officers can't reach 36M farmers                  | A FastAPI + React Native architecture that scales horizontally on commodity AWS infrastructure             |
-| Connectivity gaps in rural areas                            | AsyncStorage on the device predictions persist offline and resync                                        |
+| Extension officers can't reach 36M farmers                  | A serverless FastAPI backend on AWS Lambda that scales with demand, plus a React Native client             |
+| Connectivity gaps in rural areas                            | Saved predictions are kept on the device (AsyncStorage, last 100) and can be reviewed offline              |
 | Crop calendars vary across regions but advice is one-size   | Six-zone yield index (North-West, North-East, North-Central, South-West, South-East, South-South)         |
 
 ---
 
 System Architecture
 
+This diagram shows what is deployed today.
+
 ```
-        ┌──────────────────────────────────────────────────────────────────┐
-        │                FARMER'S ANDROID / iOS DEVICE                     │
-        │                                                                  │
-        │   ┌────────────────────────────────────────────────────────┐    │
-        │   │  React Native + Expo Mobile Client                     │    │
-        │   │  • Home  · Prediction  · Results  · History            │    │
-        │   │  • AsyncStorage  →  offline-first prediction journal   │    │
-        │   │  • ApiService  →  fetch + 15s timeout + retry          │    │
-        │   └─────────────────────────┬──────────────────────────────┘    │
-        └─────────────────────────────│────────────────────────────────────┘
-                                      │  HTTPS · JSON · Bearer Token (v2)
-                                      ▼
-        ┌──────────────────────────────────────────────────────────────────┐
-        │                  AWS CLOUD  ·  REGION: eu-west-2                 │
-        │                                                                  │
-        │   ┌─────────────────────┐      ┌──────────────────────────────┐  │
-        │   │  Amazon CloudFront  │─────▶│  API Gateway / ALB           │  │
-        │   │  (TLS, CDN, WAF)    │      │  rate-limit + auth           │  │
-        │   └─────────────────────┘      └──────────────┬───────────────┘  │
-        │                                                │                  │
-        │                                                ▼                  │
-        │              ┌─────────────────────────────────────────────┐     │
-        │              │  FastAPI · Uvicorn · Pydantic v2            │     │
-        │              │  Containerised on ECS Fargate (autoscaling) │     │
-        │              │                                             │     │
-        │              │   /predict   /regions   /crops              │     │
-        │              │   /seasons/current   /insights/...          │     │
-        │              │   /history                                  │     │
-        │              └───────────────────┬─────────────────────────┘     │
-        │                                  │                                │
-        │                                  ▼                                │
-        │              ┌─────────────────────────────────────────────┐     │
-        │              │      AI / ML YIELD ENGINE                   │     │
-        │              │                                             │     │
-        │              │  Y(t/ha) = Yc · Rz · Fs · Fr · Ff           │     │
-        │              │                                             │     │
-        │              │  Yc = crop baseline (10 staples)            │     │
-        │              │  Rz = regional yield multiplier (6 zones)   │     │
-        │              │  Fs = soil factor   {poor, medium, good}    │     │
-        │              │  Fr = rainfall factor  (clamped 0.5–1.2)    │     │
-        │              │  Ff = fertilizer factor (clamped ≤ 1.3)     │     │
-        │              │                                             │     │
-        │              │  confidence ← seasonal fit + data quality   │     │
-        │              └───────────────────┬─────────────────────────┘     │
-        │                                  │                                │
-        │             ┌────────────────────┴────────────────────┐           │
-        │             ▼                                         ▼           │
-        │   ┌──────────────────┐                     ┌───────────────────┐  │
-        │   │  Amazon S3       │                     │  Amazon RDS       │  │
-        │   │  model artefacts │                     │  PostgreSQL       │  │
-        │   │  satellite tiles │                     │  predictions +    │  │
-        │   │  training data   │                     │  farm telemetry   │  │
-        │   └──────────────────┘                     └───────────────────┘  │
-        │                                                                  │
-        │   CloudWatch · X-Ray  ←  observability       Secrets Manager    │
-        └──────────────────────────────────────────────────────────────────┘
+   ┌────────────────────────────────────────────────────────────┐
+   │  FARMER'S ANDROID / iOS DEVICE                             │
+   │  React Native + Expo client                                │
+   │  • Home · Prediction · Results · History screens           │
+   │  • ApiService: fetch with 15 s timeout                     │
+   │  • AsyncStorage: last 100 saved predictions, offline view  │
+   └───────────────────────────┬────────────────────────────────┘
+                               │ HTTPS · JSON
+                               ▼
+   ┌────────────────────────────────────────────────────────────┐
+   │  AWS · eu-west-1 · provisioned with CloudFormation         │
+   │                                                            │
+   │  API Gateway (HTTP API)                                    │
+   │          │                                                 │
+   │          ▼                                                 │
+   │  AWS Lambda (Python 3.12) · FastAPI via Mangum             │
+   │    /predict  /regions  /crops  /seasons/current            │
+   │    /insights/regional-summary  /history                    │
+   │          │                                                 │
+   │          ▼                                                 │
+   │  Yield engine (in-process, no ML libraries at runtime)     │
+   │    src/yield_model.json: estimate + 80% range for each     │
+   │    state × crop (8 crops), exported by                     │
+   │    research/train_model.py                                 │
+   │    × soil and fertiliser rule-of-thumb adjustments         │
+   │    Cocoa, plantain: original expert rules, no range        │
+   └────────────────────────────────────────────────────────────┘
+
+   OFFLINE (research/, run by hand)
+   HarvestStat Africa yields ──┐
+   NASA POWER weather ─────────┼─▶ train_model.py ─▶ year-by-year
+                               │   test vs expert-rule baseline
+                               └─▶ yield_model.json ─▶ deployed
+
+   External uptime monitoring: UptimeRobot
+   CI/CD: GitHub Actions (backend tests; Lambda, website and
+          mobile deploy workflows)
 ```
 
-Implementation status. The mobile app, FastAPI service, and yield engine in this repository are fully implemented and runnable. The AWS deployment topology shown above is the production reference architecture; see the [Roadmap](#-roadmap) for the deployment milestone.
+**Implementation notes.**
+- Server-side `/history` is held in memory and resets when Lambda starts a new instance; there is no database. Durable history lives on the device.
+- `yield_range_per_hectare` / `yield_range_tonnes` give the 80% range; `confidence` is that range's target coverage (0.80), or `null` for rule-based crops.
+- Soil and fertiliser inputs scale the trained estimate by rule of thumb; this adjustment is not learned from data. The `rainfall_mm` input no longer changes the trained estimate, because state-level weather did not improve accuracy in testing.
+- For 37 of the 296 state × crop pairs there are no harvest records; the model borrows from other states and the response says so.
+- The `monitoring/` folder holds optional Prometheus, Grafana and Zipkin configurations for local experiments; they are not wired into the deployed backend.
 
 ---
 
@@ -110,7 +101,7 @@ The backend exposes **seven endpoints**, all returning JSON, all auto-documented
 | # | Method | Endpoint                       | Purpose                                                                   |
 | - | ------ | ------------------------------ | ------------------------------------------------------------------------- |
 | 1 | `GET`  | `/`                            | Service metadata · version · author · docs link                           |
-| 2 | `POST` | `/predict`                     | Run the AI yield model on a farm-data payload; returns yield + advice     |
+| 2 | `POST` | `/predict`                     | Run the yield engine on a farm-data payload; returns yield + advice       |
 | 3 | `GET`  | `/regions`                     | All 36 Nigerian states + FCT, grouped by geopolitical zone                |
 | 4 | `GET`  | `/crops`                       | Catalogue of supported crops with avg yield, season, and region fit       |
 | 5 | `GET`  | `/seasons/current`             | Current Nigerian farming season (rainy ↔ dry / Harmattan)                 |
@@ -125,26 +116,27 @@ curl -X POST http://localhost:8000/predict \
   -d '{
         "state": "Kano",
         "crop": "maize",
-        "farm_size_hectares": 2.5,
-        "rainfall_mm": 850,
-        "fertilizer_kg_per_ha": 120,
-        "soil_quality": "medium"
+        "farm_size_hectares": 2.5
       }'
 ```
 
 ```json
 {
-  "prediction_id": "1c2f8196-4d95-4a89-abb4-7fa078bd563c",
+  "prediction_id": "7782bd3e-39a3-4046-a1a8-03f2941f3cd8",
   "state": "Kano",
   "region": "North-West",
   "crop": "maize",
   "farm_size_hectares": 2.5,
-  "predicted_yield_tonnes": 3.73,
-  "predicted_yield_per_hectare": 1.49,
-  "confidence": 0.88,
-  "season": "rainy",
-  "recommendation": "Predicted yield is below the national average; review irrigation and inputs.",
-  "created_at": "2026-05-19T02:44:30.922677+00:00"
+  "predicted_yield_tonnes": 7.57,
+  "predicted_yield_per_hectare": 3.03,
+  "yield_range_per_hectare": [2.62, 3.51],
+  "yield_range_tonnes": [6.55, 8.77],
+  "confidence": 0.8,
+  "method": "data-driven",
+  "model_version": "hgb-2024",
+  "season": "dry",
+  "recommendation": "Maize is best planted in the rainy season — this estimate assumes normal growing conditions, so treat it with extra caution. Apply 100-150 kg/ha of fertilizer to lift yield by ~20%.",
+  "created_at": "2026-12-03T22:36:30.363084+00:00"
 }
 ```
 
@@ -152,19 +144,22 @@ curl -X POST http://localhost:8000/predict \
 
 Tech Stack
 
-| Layer                 | Technology                              | Why it was chosen                                                   |
-| --------------------- | --------------------------------------- | ------------------------------------------------------------------- |
-| Mobile UI             | **React Native 0.74** + **Expo 51**     | Single codebase for Android (primary) + iOS; OTA updates via Expo  |
-| Mobile navigation     | **@react-navigation/native-stack 6**    | Native-feel transitions on low-end Android devices                  |
-| Offline persistence   | **@react-native-async-storage 1.23**    | Survives connectivity gaps in rural deployment                      |
-| API runtime           | **FastAPI 0.115** on **Uvicorn 0.30**   | Async I/O, auto OpenAPI, sub-millisecond JSON serialisation         |
-| Data validation       | **Pydantic v2.9**                       | Type-safe payload validation; rust-backed performance               |
-| Language (backend)    | **Python 3.12**                         | Mature ML ecosystem; readable for academic collaborators            |
-| ML model              | **Multivariate factor model** (in-tree) | Interpretable, no opaque LLM dependency  auditable for farmers     |
-| Containerisation      | **Docker**                              | Reproducible deploys across local, staging, and AWS ECS Fargate     |
-| Cloud (target)        | **AWS** (ECS, RDS, S3, CloudFront, API GW) | Native eu-west-2 latency to West Africa; well-supported in NG    |
-| Observability         | **CloudWatch + AWS X-Ray**              | Distributed tracing across mobile → API → model calls               |
-| CI/CD (planned)       | **GitHub Actions**                      | Test on every PR; container build + ECS deploy on `main`                                            | Open-source friendly; encourages academic reuse                     
+| Layer                 | Technology                                   | Why it was chosen                                                  |
+| --------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| Mobile UI             | **React Native 0.74** + **Expo 51**          | Single codebase for Android (primary) + iOS; EAS builds            |
+| Mobile navigation     | **@react-navigation/native-stack 6**         | Native-feel transitions on low-end Android devices                 |
+| Offline persistence   | **@react-native-async-storage 1.23**         | Saved predictions remain viewable without a connection             |
+| API framework         | **FastAPI 0.115**                            | Auto-generated OpenAPI docs; typed request handling                |
+| Data validation       | **Pydantic 2.9**                             | Rejects invalid states, crops and out-of-range inputs              |
+| Lambda adapter        | **Mangum 0.17**                              | Runs the FastAPI app unchanged on AWS Lambda                       |
+| Language (backend)    | **Python 3.12**                              | Mature data/ML ecosystem; readable for academic collaborators      |
+| Yield model           | **scikit-learn gradient boosting**, exported to JSON | Trained offline; the API reads a lookup file, so Lambda needs no ML libraries |
+| Research data         | **HarvestStat Africa** v1.2, **NASA POWER**  | Open, citable state-level yields and weather                       |
+| Cloud                 | **AWS Lambda + API Gateway HTTP API**, eu-west-1 | Serverless, pay-per-request, no servers to manage              |
+| Infrastructure as code| **AWS CloudFormation**                       | `infrastructure/lambda.yaml`, `infrastructure/s3-website.yaml`     |
+| Uptime monitoring     | **UptimeRobot**                              | External checks on the live API                                    |
+| CI/CD                 | **GitHub Actions**                           | Backend tests on every push/PR; deploys on `main`                  |
+| Licence               | **MIT**                                      | Free reuse, modification and citation                              |
 
 ---
 
@@ -174,13 +169,12 @@ Prerequisites
 - **Python 3.10+** (3.12 recommended)
 - **Node.js 18+** and **npm 9+**
 - **Expo Go** app installed on your phone (Android or iOS) for live preview
-- Optional: **Docker 24+** for containerised runs
 
- 1️⃣ Backend setup (FastAPI)
+1️⃣ Backend setup (FastAPI)
 
 ```bash
 # from the repository root
-cd agriAI-app/backend
+cd backend
 
 # create and activate an isolated environment
 python3 -m venv .venv
@@ -198,34 +192,29 @@ The interactive API docs are then live at <http://localhost:8000/docs>.
 2️⃣ Mobile app setup (React Native + Expo)
 
 ```bash
-cd agriAI-app/mobile
+cd mobile
 
 npm install
 npx expo start
 ```
 
-A QR code prints in the terminal. Open it in the **Expo Go** app on a real device (recommended emulators don't reflect real low-end performance).
+A QR code prints in the terminal. Open it in the **Expo Go** app on a real device (emulators don't reflect real low-end performance).
 
-**Pointing the app at a non-localhost backend** (e.g. a phone hitting your laptop over LAN, or staging on AWS):
+By default the app calls the deployed API. To point it at another backend (e.g. your laptop over LAN):
 
 ```bash
-PUBLIC_AGRIAI_API_URL=http://192.168.1.20:8000 npx expo start
+EXPO_PUBLIC_AGRIAI_API_URL=http://192.168.1.20:8000 npx expo start
 ```
 
 3️⃣ Running tests
 
 ```bash
-# backend — pytest + httpx test client
-cd agriAI-app/backend
-pip install pytest httpx
+cd backend
+pip install -r requirements-dev.txt
 pytest -v
-
-# mobile — Jest + React Native Testing Library
-cd agriAI-app/mobile
-npm test
 ```
 
-> A formal test suite is being expanded see the [Roadmap](#-roadmap). Manual verification against the live endpoints has been performed against all seven routes using `curl` and the Swagger UI; see the example response above.
+The backend suite (`backend/tests/`) checks the trained model file and its ranges, the expert-rule baseline formula, season handling, recommendations, input validation and all seven endpoints. It runs automatically in GitHub Actions on every push and pull request. Mobile tests are not yet written.
 
 ---
 
@@ -263,7 +252,7 @@ Who benefits
 | South-East     | Anambra · Enugu · Imo · **Abia** · Ebonyi                                                       |
 | South-South    | Rivers · Bayelsa · Delta · Edo · Cross River · Akwa Ibom                                        |
 
-Every state above is validated end-to-end through `/regions`, `/predict`, and the `/insights/regional-summary` endpoint.
+Automated tests check that every state above maps to a zone and is served by `/regions`, `/predict` and `/insights/regional-summary`.
 
  Advancing the African tech ecosystem
 
@@ -276,13 +265,36 @@ Every state above is validated end-to-end through `/regions`, `/predict`, and th
 
  Research & Academic Context
 
-This project sits at the intersection of three active research strands that the author is exploring as part of ongoing academic work affiliated with **Abia State University, Nigeria**:
+This project is part of the author's academic work affiliated with **Abia State University, Nigeria**, and draws on three research strands:
 
-1. **Precision agriculture in sub-Saharan Africa.** A growing body of peer-reviewed work demonstrates that simple, interpretable yield models conditioned on regional agroclimatic variables consistently outperform global one-size-fits-all models for African smallholder contexts. AgriAI's six-zone yield index and crop × season interaction terms are a direct operationalisation of that literature.
-2. **Mobile-first information systems for low-resource settings.** Studies on rural ICT adoption in Nigeria repeatedly show that solutions which assume constant connectivity, latest-generation hardware, or high digital literacy fail in deployment. AgriAI's design choices  AsyncStorage cache, chip-based pickers instead of free-text inputs, sub-100 KB JSON payloads are derived from this evidence base.
-3. **Cloud-native delivery of AI for developing economies.** Recent work on the cost-economics of inference at the edge versus in the cloud informs AgriAI's hybrid posture: an interpretable model running cheaply in a containerised FastAPI service, with the heavier ML roadmap (satellite tiles, deep CNN crop classifiers) reserved for AWS-side execution.
+1. **Yield estimation for sub-Saharan smallholders.** Subnational yield data for Nigeria is scarce, so many decision-support tools rely on expert rules. AgriAI makes such a rule set explicit and testable, so it can be benchmarked against data-driven models.
+2. **Mobile-first information systems for low-resource settings.** Design choices such as on-device storage of saved predictions, pickers instead of free-text inputs and small JSON payloads are aimed at low-end phones and unreliable connections.
+3. **Serverless delivery for developing economies.** Running the API on AWS Lambda keeps hosting costs close to zero when traffic is low.
 
-The project is positioned to contribute back in the form of a methods paper *"Region-Conditioned Yield Estimation for Nigerian Smallholder Agriculture: A Reproducible Open-Source Reference"* currently in preparation.
+A research software paper is in preparation.
+
+**Reproducing the results.** Everything is in `research/`:
+
+```bash
+pip install -r research/requirements.txt
+# HarvestStat data: https://github.com/HarvestStat/HarvestStat-Africa (public/hvstat_africa_data_v1.2.csv)
+python research/train_model.py --harveststat path/to/hvstat_africa_data_v1.2.csv \
+                               --weather research/data/nasa_weather_nigeria.csv
+```
+
+This writes `research/results/` and rebuilds `backend/src/yield_model.json`. The weather file can be re-downloaded with `python research/get_nasa_weather.py`.
+
+**Results** (year-by-year test, 2014–2023, 2,175 state-crop-years; typical = median absolute percentage error):
+
+| Method | Typical error |
+| --- | --- |
+| Original expert rules | 45.9% |
+| Each state-crop's past average | 24.9% |
+| Trained model | 15.3% |
+
+Adding NASA POWER weather (four different summaries) did not improve accuracy on the 2014–2018 validation years, so the deployed model uses state, crop, year and each state-crop's past average yield. Full tables: `research/results/`.
+
+**Data sources.** Lee, D. et al. (2025). HarvestStat Africa – Harmonized subnational crop statistics for sub-Saharan Africa. *Scientific Data* 12, 690. https://doi.org/10.1038/s41597-025-05001-z · NASA POWER (https://power.larc.nasa.gov), monthly point data, AG community.
 
 ---
 
@@ -290,12 +302,14 @@ Roadmap
 
 | #  | Milestone                                          | What it unlocks                                                                  |
 | -- | -------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 01 | **Satellite-derived NDVI fusion**                  | Replace `rainfall_mm` heuristic with real-time vegetation health via Sentinel-2  |
-| 02 | **Hausa, Yoruba & Igbo localisation**              | Reach the ~60% of farmers who don't operate in English as a first language       |
-| 03 | **USSD / SMS fallback channel**                    | Serve farmers on feature phones with no smartphone via Africa's Talking gateway  |
-| 04 | **Market price overlay (NCX feed)**                | Pair yield forecast with current commodity price → expected revenue, not just tonnage |
-| 05 | **AWS production deployment** (ECS + RDS + CDN)    | Move from local-dev to a multi-AZ Lagos / Cape Town latency footprint            |
-| 06 | **Federated learning across cooperatives**         | Improve the model with on-device gradients without centralising raw farm data    |
+| 01 | **Farm-level data**                                | Learn soil and fertiliser effects from data instead of rules of thumb            |
+| 02 | **Cocoa and plantain data**                        | Replace the last two rule-based crops with trained estimates                     |
+| 03 | **Satellite-derived NDVI fusion**                  | Add vegetation-health signals from Sentinel-2                                    |
+| 04 | **Hausa, Yoruba & Igbo localisation**              | Reach farmers who don't use English as a first language                          |
+| 05 | **USSD / SMS fallback channel**                    | Serve farmers on feature phones                                                  |
+| 06 | **Market price overlay**                           | Pair yield estimates with commodity prices → expected revenue                    |
+| 07 | **Persistent server-side history**                 | Keep predictions across Lambda restarts                                          |
+| 08 | **Federated learning across cooperatives**         | Improve the model without centralising raw farm data                             |
 
 ---
 
@@ -305,16 +319,21 @@ AgriAI is **open source and Nigerian-built** and contributions from anywhere are
 
 1. Fork the repository.
 2. Create a feature branch: `git checkout -b feat/your-feature`.
-3. Run the test suite locally  `pytest` for backend, `npm test` for mobile.
+3. Run the backend test suite locally: `cd backend && pytest`.
 4. Submit a PR with a clear description and, where relevant, before/after screenshots.
 
 If you are a **Nigerian undergraduate, graduate student, or extension officer**, please open an issue first  there may be a research-track contribution path with co-authorship.
 
 Areas where help is most useful right now:
 - Translating the mobile app into **Hausa, Yoruba, or Igbo**.
-- Sourcing **state-level rainfall and soil reference data** to replace the hand-tuned defaults.
-- Writing **end-to-end Detox tests** for the mobile flows.
-- Hardening the **AWS Terraform module** for the production deployment.
+- Sourcing **farm-level yield, soil and fertiliser data** to replace the rule-of-thumb adjustments.
+- Writing **mobile tests** (Jest + React Native Testing Library).
+
+---
+
+License
+
+Released under the [MIT License](LICENSE). © 2026 Juliet Chinenye Duru.
 
 ---
 

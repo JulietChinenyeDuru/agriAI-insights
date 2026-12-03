@@ -24,8 +24,8 @@ pip install -r requirements.txt
 uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 # Swagger UI → http://localhost:8000/docs
 
-# Run tests (no suite exists yet — use curl or Swagger UI for manual testing)
-pip install pytest httpx
+# Run tests
+pip install -r requirements-dev.txt
 pytest -v
 ```
 

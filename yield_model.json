@@ -1,0 +1,1804 @@
+{
+ "model_version": "hgb-2024",
+ "created_at": "2026-12-03T22:35:00+00:00",
+ "trained_on": "HarvestStat Africa v1.2, Nigeria, harvest years 1999-2023, qc_flag 0",
+ "interval_level": 0.8,
+ "inputs": {
+  "harveststat": "hvstat_africa_data_v1.2.csv",
+  "weather": "nasa_weather_nigeria.csv"
+ },
+ "crops": {
+  "cassava": {
+   "Abia": {
+    "t_ha": 6.545,
+    "low_t_ha": 4.962,
+    "high_t_ha": 8.634,
+    "has_local_records": true
+   },
+   "Adamawa": {
+    "t_ha": 3.626,
+    "low_t_ha": 2.749,
+    "high_t_ha": 4.783,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 7.831,
+    "low_t_ha": 5.936,
+    "high_t_ha": 10.33,
+    "has_local_records": true
+   },
+   "Anambra": {
+    "t_ha": 8.523,
+    "low_t_ha": 6.461,
+    "high_t_ha": 11.243,
+    "has_local_records": true
+   },
+   "Bauchi": {
+    "t_ha": 5.076,
+    "low_t_ha": 3.848,
+    "high_t_ha": 6.695,
+    "has_local_records": true
+   },
+   "Bayelsa": {
+    "t_ha": 4.181,
+    "low_t_ha": 3.169,
+    "high_t_ha": 5.515,
+    "has_local_records": true
+   },
+   "Benue": {
+    "t_ha": 10.351,
+    "low_t_ha": 7.847,
+    "high_t_ha": 13.654,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 5.806,
+    "low_t_ha": 4.402,
+    "high_t_ha": 7.659,
+    "has_local_records": true
+   },
+   "Cross River": {
+    "t_ha": 7.4,
+    "low_t_ha": 5.61,
+    "high_t_ha": 9.761,
+    "has_local_records": true
+   },
+   "Delta": {
+    "t_ha": 8.415,
+    "low_t_ha": 6.379,
+    "high_t_ha": 11.101,
+    "has_local_records": true
+   },
+   "Ebonyi": {
+    "t_ha": 0.8,
+    "low_t_ha": 0.607,
+    "high_t_ha": 1.056,
+    "has_local_records": true
+   },
+   "Edo": {
+    "t_ha": 5.657,
+    "low_t_ha": 4.289,
+    "high_t_ha": 7.463,
+    "has_local_records": true
+   },
+   "Ekiti": {
+    "t_ha": 4.919,
+    "low_t_ha": 3.729,
+    "high_t_ha": 6.489,
+    "has_local_records": true
+   },
+   "Enugu": {
+    "t_ha": 9.777,
+    "low_t_ha": 7.412,
+    "high_t_ha": 12.897,
+    "has_local_records": true
+   },
+   "FCT": {
+    "t_ha": 5.518,
+    "low_t_ha": 4.183,
+    "high_t_ha": 7.279,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 6.796,
+    "low_t_ha": 5.152,
+    "high_t_ha": 8.965,
+    "has_local_records": true
+   },
+   "Imo": {
+    "t_ha": 10.542,
+    "low_t_ha": 7.992,
+    "high_t_ha": 13.906,
+    "has_local_records": true
+   },
+   "Jigawa": {
+    "t_ha": 7.63,
+    "low_t_ha": 5.785,
+    "high_t_ha": 10.065,
+    "has_local_records": true
+   },
+   "Kaduna": {
+    "t_ha": 11.568,
+    "low_t_ha": 8.77,
+    "high_t_ha": 15.26,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 5.032,
+    "low_t_ha": 3.815,
+    "high_t_ha": 6.638,
+    "has_local_records": true
+   },
+   "Katsina": {
+    "t_ha": 3.665,
+    "low_t_ha": 2.778,
+    "high_t_ha": 4.834,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 6.233,
+    "low_t_ha": 4.725,
+    "high_t_ha": 8.222,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 9.362,
+    "low_t_ha": 7.097,
+    "high_t_ha": 12.35,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 4.402,
+    "low_t_ha": 3.337,
+    "high_t_ha": 5.807,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 6.598,
+    "low_t_ha": 5.002,
+    "high_t_ha": 8.704,
+    "has_local_records": true
+   },
+   "Nasarawa": {
+    "t_ha": 7.642,
+    "low_t_ha": 5.793,
+    "high_t_ha": 10.08,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 5.075,
+    "low_t_ha": 3.847,
+    "high_t_ha": 6.694,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 12.703,
+    "low_t_ha": 9.63,
+    "high_t_ha": 16.757,
+    "has_local_records": true
+   },
+   "Ondo": {
+    "t_ha": 14.995,
+    "low_t_ha": 11.368,
+    "high_t_ha": 19.78,
+    "has_local_records": true
+   },
+   "Osun": {
+    "t_ha": 10.201,
+    "low_t_ha": 7.734,
+    "high_t_ha": 13.457,
+    "has_local_records": true
+   },
+   "Oyo": {
+    "t_ha": 9.817,
+    "low_t_ha": 7.442,
+    "high_t_ha": 12.95,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 3.456,
+    "low_t_ha": 2.62,
+    "high_t_ha": 4.559,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 5.121,
+    "low_t_ha": 3.882,
+    "high_t_ha": 6.755,
+    "has_local_records": true
+   },
+   "Sokoto": {
+    "t_ha": 4.01,
+    "low_t_ha": 3.04,
+    "high_t_ha": 5.289,
+    "has_local_records": true
+   },
+   "Taraba": {
+    "t_ha": 8.32,
+    "low_t_ha": 6.307,
+    "high_t_ha": 10.975,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 3.673,
+    "low_t_ha": 2.784,
+    "high_t_ha": 4.844,
+    "has_local_records": true
+   },
+   "Zamfara": {
+    "t_ha": 1.871,
+    "low_t_ha": 1.418,
+    "high_t_ha": 2.468,
+    "has_local_records": true
+   }
+  },
+  "groundnut": {
+   "Abia": {
+    "t_ha": 0.766,
+    "low_t_ha": 0.595,
+    "high_t_ha": 0.987,
+    "has_local_records": true
+   },
+   "Adamawa": {
+    "t_ha": 1.913,
+    "low_t_ha": 1.486,
+    "high_t_ha": 2.464,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 1.254,
+    "low_t_ha": 0.974,
+    "high_t_ha": 1.615,
+    "has_local_records": true
+   },
+   "Anambra": {
+    "t_ha": 1.138,
+    "low_t_ha": 0.883,
+    "high_t_ha": 1.465,
+    "has_local_records": false
+   },
+   "Bauchi": {
+    "t_ha": 1.066,
+    "low_t_ha": 0.827,
+    "high_t_ha": 1.372,
+    "has_local_records": true
+   },
+   "Bayelsa": {
+    "t_ha": 0.928,
+    "low_t_ha": 0.721,
+    "high_t_ha": 1.196,
+    "has_local_records": true
+   },
+   "Benue": {
+    "t_ha": 1.22,
+    "low_t_ha": 0.947,
+    "high_t_ha": 1.571,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 1.044,
+    "low_t_ha": 0.811,
+    "high_t_ha": 1.344,
+    "has_local_records": true
+   },
+   "Cross River": {
+    "t_ha": 1.203,
+    "low_t_ha": 0.934,
+    "high_t_ha": 1.55,
+    "has_local_records": true
+   },
+   "Delta": {
+    "t_ha": 0.796,
+    "low_t_ha": 0.618,
+    "high_t_ha": 1.025,
+    "has_local_records": true
+   },
+   "Ebonyi": {
+    "t_ha": 0.816,
+    "low_t_ha": 0.634,
+    "high_t_ha": 1.051,
+    "has_local_records": true
+   },
+   "Edo": {
+    "t_ha": 0.786,
+    "low_t_ha": 0.61,
+    "high_t_ha": 1.012,
+    "has_local_records": true
+   },
+   "Ekiti": {
+    "t_ha": 0.623,
+    "low_t_ha": 0.483,
+    "high_t_ha": 0.802,
+    "has_local_records": true
+   },
+   "Enugu": {
+    "t_ha": 1.022,
+    "low_t_ha": 0.794,
+    "high_t_ha": 1.316,
+    "has_local_records": true
+   },
+   "FCT": {
+    "t_ha": 1.026,
+    "low_t_ha": 0.797,
+    "high_t_ha": 1.321,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 1.174,
+    "low_t_ha": 0.911,
+    "high_t_ha": 1.512,
+    "has_local_records": true
+   },
+   "Imo": {
+    "t_ha": 0.884,
+    "low_t_ha": 0.686,
+    "high_t_ha": 1.138,
+    "has_local_records": true
+   },
+   "Jigawa": {
+    "t_ha": 1.108,
+    "low_t_ha": 0.861,
+    "high_t_ha": 1.427,
+    "has_local_records": true
+   },
+   "Kaduna": {
+    "t_ha": 1.407,
+    "low_t_ha": 1.092,
+    "high_t_ha": 1.812,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 0.673,
+    "low_t_ha": 0.523,
+    "high_t_ha": 0.867,
+    "has_local_records": true
+   },
+   "Katsina": {
+    "t_ha": 0.931,
+    "low_t_ha": 0.723,
+    "high_t_ha": 1.199,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 1.111,
+    "low_t_ha": 0.863,
+    "high_t_ha": 1.431,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 1.344,
+    "low_t_ha": 1.044,
+    "high_t_ha": 1.731,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 1.205,
+    "low_t_ha": 0.935,
+    "high_t_ha": 1.551,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 1.297,
+    "low_t_ha": 1.007,
+    "high_t_ha": 1.67,
+    "has_local_records": true
+   },
+   "Nasarawa": {
+    "t_ha": 1.745,
+    "low_t_ha": 1.355,
+    "high_t_ha": 2.248,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 1.475,
+    "low_t_ha": 1.146,
+    "high_t_ha": 1.9,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 1.52,
+    "low_t_ha": 1.18,
+    "high_t_ha": 1.957,
+    "has_local_records": true
+   },
+   "Ondo": {
+    "t_ha": 1.182,
+    "low_t_ha": 0.918,
+    "high_t_ha": 1.523,
+    "has_local_records": true
+   },
+   "Osun": {
+    "t_ha": 1.222,
+    "low_t_ha": 0.949,
+    "high_t_ha": 1.574,
+    "has_local_records": true
+   },
+   "Oyo": {
+    "t_ha": 1.08,
+    "low_t_ha": 0.838,
+    "high_t_ha": 1.39,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 1.263,
+    "low_t_ha": 0.981,
+    "high_t_ha": 1.627,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 0.759,
+    "low_t_ha": 0.59,
+    "high_t_ha": 0.978,
+    "has_local_records": true
+   },
+   "Sokoto": {
+    "t_ha": 0.782,
+    "low_t_ha": 0.607,
+    "high_t_ha": 1.007,
+    "has_local_records": true
+   },
+   "Taraba": {
+    "t_ha": 1.273,
+    "low_t_ha": 0.989,
+    "high_t_ha": 1.64,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 1.381,
+    "low_t_ha": 1.072,
+    "high_t_ha": 1.778,
+    "has_local_records": true
+   },
+   "Zamfara": {
+    "t_ha": 0.98,
+    "low_t_ha": 0.761,
+    "high_t_ha": 1.262,
+    "has_local_records": true
+   }
+  },
+  "maize": {
+   "Abia": {
+    "t_ha": 1.654,
+    "low_t_ha": 1.429,
+    "high_t_ha": 1.913,
+    "has_local_records": true
+   },
+   "Adamawa": {
+    "t_ha": 2.209,
+    "low_t_ha": 1.909,
+    "high_t_ha": 2.555,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 1.571,
+    "low_t_ha": 1.357,
+    "high_t_ha": 1.817,
+    "has_local_records": true
+   },
+   "Anambra": {
+    "t_ha": 2.045,
+    "low_t_ha": 1.767,
+    "high_t_ha": 2.366,
+    "has_local_records": true
+   },
+   "Bauchi": {
+    "t_ha": 1.942,
+    "low_t_ha": 1.679,
+    "high_t_ha": 2.247,
+    "has_local_records": true
+   },
+   "Bayelsa": {
+    "t_ha": 1.716,
+    "low_t_ha": 1.483,
+    "high_t_ha": 1.985,
+    "has_local_records": true
+   },
+   "Benue": {
+    "t_ha": 2.348,
+    "low_t_ha": 2.03,
+    "high_t_ha": 2.717,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 1.906,
+    "low_t_ha": 1.647,
+    "high_t_ha": 2.205,
+    "has_local_records": true
+   },
+   "Cross River": {
+    "t_ha": 2.063,
+    "low_t_ha": 1.783,
+    "high_t_ha": 2.387,
+    "has_local_records": true
+   },
+   "Delta": {
+    "t_ha": 2.258,
+    "low_t_ha": 1.952,
+    "high_t_ha": 2.613,
+    "has_local_records": true
+   },
+   "Ebonyi": {
+    "t_ha": 1.632,
+    "low_t_ha": 1.411,
+    "high_t_ha": 1.888,
+    "has_local_records": true
+   },
+   "Edo": {
+    "t_ha": 1.863,
+    "low_t_ha": 1.61,
+    "high_t_ha": 2.155,
+    "has_local_records": true
+   },
+   "Ekiti": {
+    "t_ha": 1.885,
+    "low_t_ha": 1.629,
+    "high_t_ha": 2.181,
+    "has_local_records": true
+   },
+   "Enugu": {
+    "t_ha": 2.109,
+    "low_t_ha": 1.823,
+    "high_t_ha": 2.441,
+    "has_local_records": true
+   },
+   "FCT": {
+    "t_ha": 2.207,
+    "low_t_ha": 1.907,
+    "high_t_ha": 2.553,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 2.049,
+    "low_t_ha": 1.771,
+    "high_t_ha": 2.371,
+    "has_local_records": true
+   },
+   "Imo": {
+    "t_ha": 2.182,
+    "low_t_ha": 1.886,
+    "high_t_ha": 2.524,
+    "has_local_records": true
+   },
+   "Jigawa": {
+    "t_ha": 2.093,
+    "low_t_ha": 1.809,
+    "high_t_ha": 2.422,
+    "has_local_records": true
+   },
+   "Kaduna": {
+    "t_ha": 2.645,
+    "low_t_ha": 2.286,
+    "high_t_ha": 3.06,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 3.033,
+    "low_t_ha": 2.622,
+    "high_t_ha": 3.51,
+    "has_local_records": true
+   },
+   "Katsina": {
+    "t_ha": 2.14,
+    "low_t_ha": 1.85,
+    "high_t_ha": 2.476,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 2.096,
+    "low_t_ha": 1.812,
+    "high_t_ha": 2.425,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 2.264,
+    "low_t_ha": 1.957,
+    "high_t_ha": 2.619,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 2.093,
+    "low_t_ha": 1.809,
+    "high_t_ha": 2.422,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 1.939,
+    "low_t_ha": 1.676,
+    "high_t_ha": 2.244,
+    "has_local_records": true
+   },
+   "Nasarawa": {
+    "t_ha": 2.604,
+    "low_t_ha": 2.25,
+    "high_t_ha": 3.013,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 2.654,
+    "low_t_ha": 2.294,
+    "high_t_ha": 3.071,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 2.281,
+    "low_t_ha": 1.971,
+    "high_t_ha": 2.639,
+    "has_local_records": true
+   },
+   "Ondo": {
+    "t_ha": 2.671,
+    "low_t_ha": 2.309,
+    "high_t_ha": 3.091,
+    "has_local_records": true
+   },
+   "Osun": {
+    "t_ha": 2.254,
+    "low_t_ha": 1.948,
+    "high_t_ha": 2.608,
+    "has_local_records": true
+   },
+   "Oyo": {
+    "t_ha": 1.988,
+    "low_t_ha": 1.719,
+    "high_t_ha": 2.301,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 2.583,
+    "low_t_ha": 2.233,
+    "high_t_ha": 2.989,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 2.073,
+    "low_t_ha": 1.792,
+    "high_t_ha": 2.399,
+    "has_local_records": true
+   },
+   "Sokoto": {
+    "t_ha": 2.262,
+    "low_t_ha": 1.955,
+    "high_t_ha": 2.618,
+    "has_local_records": true
+   },
+   "Taraba": {
+    "t_ha": 2.134,
+    "low_t_ha": 1.845,
+    "high_t_ha": 2.469,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 1.741,
+    "low_t_ha": 1.505,
+    "high_t_ha": 2.015,
+    "has_local_records": true
+   },
+   "Zamfara": {
+    "t_ha": 1.674,
+    "low_t_ha": 1.447,
+    "high_t_ha": 1.937,
+    "has_local_records": true
+   }
+  },
+  "millet": {
+   "Abia": {
+    "t_ha": 0.857,
+    "low_t_ha": 0.669,
+    "high_t_ha": 1.097,
+    "has_local_records": false
+   },
+   "Adamawa": {
+    "t_ha": 1.053,
+    "low_t_ha": 0.822,
+    "high_t_ha": 1.349,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 1.152,
+    "low_t_ha": 0.899,
+    "high_t_ha": 1.475,
+    "has_local_records": false
+   },
+   "Anambra": {
+    "t_ha": 0.972,
+    "low_t_ha": 0.758,
+    "high_t_ha": 1.245,
+    "has_local_records": false
+   },
+   "Bauchi": {
+    "t_ha": 0.749,
+    "low_t_ha": 0.584,
+    "high_t_ha": 0.959,
+    "has_local_records": true
+   },
+   "Bayelsa": {
+    "t_ha": 0.955,
+    "low_t_ha": 0.745,
+    "high_t_ha": 1.223,
+    "has_local_records": false
+   },
+   "Benue": {
+    "t_ha": 0.79,
+    "low_t_ha": 0.617,
+    "high_t_ha": 1.012,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 0.801,
+    "low_t_ha": 0.625,
+    "high_t_ha": 1.026,
+    "has_local_records": true
+   },
+   "Cross River": {
+    "t_ha": 1.007,
+    "low_t_ha": 0.786,
+    "high_t_ha": 1.29,
+    "has_local_records": false
+   },
+   "Delta": {
+    "t_ha": 1.102,
+    "low_t_ha": 0.86,
+    "high_t_ha": 1.412,
+    "has_local_records": false
+   },
+   "Ebonyi": {
+    "t_ha": 0.98,
+    "low_t_ha": 0.765,
+    "high_t_ha": 1.256,
+    "has_local_records": false
+   },
+   "Edo": {
+    "t_ha": 0.859,
+    "low_t_ha": 0.67,
+    "high_t_ha": 1.1,
+    "has_local_records": false
+   },
+   "Ekiti": {
+    "t_ha": 0.886,
+    "low_t_ha": 0.691,
+    "high_t_ha": 1.134,
+    "has_local_records": false
+   },
+   "Enugu": {
+    "t_ha": 0.937,
+    "low_t_ha": 0.731,
+    "high_t_ha": 1.2,
+    "has_local_records": false
+   },
+   "FCT": {
+    "t_ha": 1.056,
+    "low_t_ha": 0.824,
+    "high_t_ha": 1.352,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 0.91,
+    "low_t_ha": 0.71,
+    "high_t_ha": 1.165,
+    "has_local_records": true
+   },
+   "Imo": {
+    "t_ha": 1.002,
+    "low_t_ha": 0.782,
+    "high_t_ha": 1.283,
+    "has_local_records": false
+   },
+   "Jigawa": {
+    "t_ha": 0.846,
+    "low_t_ha": 0.66,
+    "high_t_ha": 1.083,
+    "has_local_records": true
+   },
+   "Kaduna": {
+    "t_ha": 0.826,
+    "low_t_ha": 0.644,
+    "high_t_ha": 1.058,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 1.35,
+    "low_t_ha": 1.054,
+    "high_t_ha": 1.73,
+    "has_local_records": true
+   },
+   "Katsina": {
+    "t_ha": 0.922,
+    "low_t_ha": 0.72,
+    "high_t_ha": 1.181,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 0.865,
+    "low_t_ha": 0.675,
+    "high_t_ha": 1.108,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 0.797,
+    "low_t_ha": 0.622,
+    "high_t_ha": 1.021,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 0.878,
+    "low_t_ha": 0.685,
+    "high_t_ha": 1.124,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 0.935,
+    "low_t_ha": 0.73,
+    "high_t_ha": 1.198,
+    "has_local_records": false
+   },
+   "Nasarawa": {
+    "t_ha": 1.251,
+    "low_t_ha": 0.976,
+    "high_t_ha": 1.602,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 1.037,
+    "low_t_ha": 0.81,
+    "high_t_ha": 1.328,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 1.227,
+    "low_t_ha": 0.958,
+    "high_t_ha": 1.572,
+    "has_local_records": false
+   },
+   "Ondo": {
+    "t_ha": 1.038,
+    "low_t_ha": 0.81,
+    "high_t_ha": 1.329,
+    "has_local_records": false
+   },
+   "Osun": {
+    "t_ha": 1.107,
+    "low_t_ha": 0.864,
+    "high_t_ha": 1.418,
+    "has_local_records": false
+   },
+   "Oyo": {
+    "t_ha": 0.697,
+    "low_t_ha": 0.544,
+    "high_t_ha": 0.893,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 0.859,
+    "low_t_ha": 0.671,
+    "high_t_ha": 1.1,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 1.016,
+    "low_t_ha": 0.793,
+    "high_t_ha": 1.302,
+    "has_local_records": false
+   },
+   "Sokoto": {
+    "t_ha": 1.652,
+    "low_t_ha": 1.289,
+    "high_t_ha": 2.116,
+    "has_local_records": true
+   },
+   "Taraba": {
+    "t_ha": 0.838,
+    "low_t_ha": 0.654,
+    "high_t_ha": 1.074,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 1.115,
+    "low_t_ha": 0.871,
+    "high_t_ha": 1.429,
+    "has_local_records": true
+   },
+   "Zamfara": {
+    "t_ha": 1.659,
+    "low_t_ha": 1.295,
+    "high_t_ha": 2.125,
+    "has_local_records": true
+   }
+  },
+  "rice": {
+   "Abia": {
+    "t_ha": 1.325,
+    "low_t_ha": 1.143,
+    "high_t_ha": 1.537,
+    "has_local_records": true
+   },
+   "Adamawa": {
+    "t_ha": 1.805,
+    "low_t_ha": 1.557,
+    "high_t_ha": 2.093,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 1.809,
+    "low_t_ha": 1.56,
+    "high_t_ha": 2.098,
+    "has_local_records": true
+   },
+   "Anambra": {
+    "t_ha": 2.254,
+    "low_t_ha": 1.943,
+    "high_t_ha": 2.613,
+    "has_local_records": true
+   },
+   "Bauchi": {
+    "t_ha": 1.751,
+    "low_t_ha": 1.51,
+    "high_t_ha": 2.03,
+    "has_local_records": true
+   },
+   "Bayelsa": {
+    "t_ha": 1.889,
+    "low_t_ha": 1.629,
+    "high_t_ha": 2.19,
+    "has_local_records": true
+   },
+   "Benue": {
+    "t_ha": 2.212,
+    "low_t_ha": 1.908,
+    "high_t_ha": 2.565,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 1.556,
+    "low_t_ha": 1.342,
+    "high_t_ha": 1.804,
+    "has_local_records": true
+   },
+   "Cross River": {
+    "t_ha": 2.169,
+    "low_t_ha": 1.871,
+    "high_t_ha": 2.515,
+    "has_local_records": true
+   },
+   "Delta": {
+    "t_ha": 1.781,
+    "low_t_ha": 1.536,
+    "high_t_ha": 2.065,
+    "has_local_records": true
+   },
+   "Ebonyi": {
+    "t_ha": 1.725,
+    "low_t_ha": 1.488,
+    "high_t_ha": 2.0,
+    "has_local_records": true
+   },
+   "Edo": {
+    "t_ha": 1.877,
+    "low_t_ha": 1.619,
+    "high_t_ha": 2.177,
+    "has_local_records": true
+   },
+   "Ekiti": {
+    "t_ha": 1.622,
+    "low_t_ha": 1.399,
+    "high_t_ha": 1.88,
+    "has_local_records": true
+   },
+   "Enugu": {
+    "t_ha": 1.835,
+    "low_t_ha": 1.583,
+    "high_t_ha": 2.128,
+    "has_local_records": true
+   },
+   "FCT": {
+    "t_ha": 1.892,
+    "low_t_ha": 1.631,
+    "high_t_ha": 2.193,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 1.591,
+    "low_t_ha": 1.372,
+    "high_t_ha": 1.845,
+    "has_local_records": true
+   },
+   "Imo": {
+    "t_ha": 1.584,
+    "low_t_ha": 1.366,
+    "high_t_ha": 1.837,
+    "has_local_records": true
+   },
+   "Jigawa": {
+    "t_ha": 1.833,
+    "low_t_ha": 1.581,
+    "high_t_ha": 2.125,
+    "has_local_records": true
+   },
+   "Kaduna": {
+    "t_ha": 2.099,
+    "low_t_ha": 1.81,
+    "high_t_ha": 2.434,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 2.891,
+    "low_t_ha": 2.493,
+    "high_t_ha": 3.352,
+    "has_local_records": true
+   },
+   "Katsina": {
+    "t_ha": 1.654,
+    "low_t_ha": 1.426,
+    "high_t_ha": 1.918,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 1.663,
+    "low_t_ha": 1.434,
+    "high_t_ha": 1.928,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 2.125,
+    "low_t_ha": 1.833,
+    "high_t_ha": 2.464,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 1.937,
+    "low_t_ha": 1.67,
+    "high_t_ha": 2.246,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 1.58,
+    "low_t_ha": 1.363,
+    "high_t_ha": 1.833,
+    "has_local_records": true
+   },
+   "Nasarawa": {
+    "t_ha": 2.183,
+    "low_t_ha": 1.883,
+    "high_t_ha": 2.532,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 2.519,
+    "low_t_ha": 2.172,
+    "high_t_ha": 2.92,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 1.77,
+    "low_t_ha": 1.527,
+    "high_t_ha": 2.053,
+    "has_local_records": true
+   },
+   "Ondo": {
+    "t_ha": 2.405,
+    "low_t_ha": 2.074,
+    "high_t_ha": 2.789,
+    "has_local_records": true
+   },
+   "Osun": {
+    "t_ha": 1.785,
+    "low_t_ha": 1.539,
+    "high_t_ha": 2.07,
+    "has_local_records": true
+   },
+   "Oyo": {
+    "t_ha": 1.681,
+    "low_t_ha": 1.45,
+    "high_t_ha": 1.949,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 1.813,
+    "low_t_ha": 1.563,
+    "high_t_ha": 2.102,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 1.787,
+    "low_t_ha": 1.541,
+    "high_t_ha": 2.072,
+    "has_local_records": true
+   },
+   "Sokoto": {
+    "t_ha": 2.027,
+    "low_t_ha": 1.748,
+    "high_t_ha": 2.35,
+    "has_local_records": true
+   },
+   "Taraba": {
+    "t_ha": 1.798,
+    "low_t_ha": 1.55,
+    "high_t_ha": 2.084,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 1.663,
+    "low_t_ha": 1.434,
+    "high_t_ha": 1.928,
+    "has_local_records": true
+   },
+   "Zamfara": {
+    "t_ha": 1.892,
+    "low_t_ha": 1.632,
+    "high_t_ha": 2.194,
+    "has_local_records": true
+   }
+  },
+  "sorghum": {
+   "Abia": {
+    "t_ha": 0.997,
+    "low_t_ha": 0.852,
+    "high_t_ha": 1.166,
+    "has_local_records": true
+   },
+   "Adamawa": {
+    "t_ha": 1.219,
+    "low_t_ha": 1.042,
+    "high_t_ha": 1.425,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 1.352,
+    "low_t_ha": 1.156,
+    "high_t_ha": 1.58,
+    "has_local_records": false
+   },
+   "Anambra": {
+    "t_ha": 1.274,
+    "low_t_ha": 1.09,
+    "high_t_ha": 1.49,
+    "has_local_records": false
+   },
+   "Bauchi": {
+    "t_ha": 1.108,
+    "low_t_ha": 0.947,
+    "high_t_ha": 1.295,
+    "has_local_records": true
+   },
+   "Bayelsa": {
+    "t_ha": 1.193,
+    "low_t_ha": 1.021,
+    "high_t_ha": 1.396,
+    "has_local_records": false
+   },
+   "Benue": {
+    "t_ha": 1.135,
+    "low_t_ha": 0.971,
+    "high_t_ha": 1.328,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 1.107,
+    "low_t_ha": 0.946,
+    "high_t_ha": 1.294,
+    "has_local_records": true
+   },
+   "Cross River": {
+    "t_ha": 1.321,
+    "low_t_ha": 1.129,
+    "high_t_ha": 1.544,
+    "has_local_records": false
+   },
+   "Delta": {
+    "t_ha": 1.375,
+    "low_t_ha": 1.176,
+    "high_t_ha": 1.608,
+    "has_local_records": false
+   },
+   "Ebonyi": {
+    "t_ha": 1.505,
+    "low_t_ha": 1.287,
+    "high_t_ha": 1.76,
+    "has_local_records": true
+   },
+   "Edo": {
+    "t_ha": 0.958,
+    "low_t_ha": 0.819,
+    "high_t_ha": 1.12,
+    "has_local_records": false
+   },
+   "Ekiti": {
+    "t_ha": 1.205,
+    "low_t_ha": 1.03,
+    "high_t_ha": 1.409,
+    "has_local_records": false
+   },
+   "Enugu": {
+    "t_ha": 1.195,
+    "low_t_ha": 1.022,
+    "high_t_ha": 1.398,
+    "has_local_records": true
+   },
+   "FCT": {
+    "t_ha": 1.342,
+    "low_t_ha": 1.147,
+    "high_t_ha": 1.569,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 1.067,
+    "low_t_ha": 0.913,
+    "high_t_ha": 1.248,
+    "has_local_records": true
+   },
+   "Imo": {
+    "t_ha": 1.181,
+    "low_t_ha": 1.01,
+    "high_t_ha": 1.381,
+    "has_local_records": true
+   },
+   "Jigawa": {
+    "t_ha": 1.227,
+    "low_t_ha": 1.05,
+    "high_t_ha": 1.435,
+    "has_local_records": true
+   },
+   "Kaduna": {
+    "t_ha": 1.133,
+    "low_t_ha": 0.969,
+    "high_t_ha": 1.325,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 1.215,
+    "low_t_ha": 1.039,
+    "high_t_ha": 1.421,
+    "has_local_records": true
+   },
+   "Katsina": {
+    "t_ha": 1.21,
+    "low_t_ha": 1.035,
+    "high_t_ha": 1.415,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 1.257,
+    "low_t_ha": 1.075,
+    "high_t_ha": 1.47,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 1.277,
+    "low_t_ha": 1.092,
+    "high_t_ha": 1.493,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 1.424,
+    "low_t_ha": 1.217,
+    "high_t_ha": 1.665,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 1.171,
+    "low_t_ha": 1.002,
+    "high_t_ha": 1.37,
+    "has_local_records": false
+   },
+   "Nasarawa": {
+    "t_ha": 1.512,
+    "low_t_ha": 1.293,
+    "high_t_ha": 1.768,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 1.47,
+    "low_t_ha": 1.257,
+    "high_t_ha": 1.719,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 1.293,
+    "low_t_ha": 1.106,
+    "high_t_ha": 1.513,
+    "has_local_records": true
+   },
+   "Ondo": {
+    "t_ha": 1.365,
+    "low_t_ha": 1.168,
+    "high_t_ha": 1.597,
+    "has_local_records": true
+   },
+   "Osun": {
+    "t_ha": 1.337,
+    "low_t_ha": 1.143,
+    "high_t_ha": 1.563,
+    "has_local_records": false
+   },
+   "Oyo": {
+    "t_ha": 1.149,
+    "low_t_ha": 0.982,
+    "high_t_ha": 1.343,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 1.473,
+    "low_t_ha": 1.26,
+    "high_t_ha": 1.723,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 1.317,
+    "low_t_ha": 1.127,
+    "high_t_ha": 1.541,
+    "has_local_records": false
+   },
+   "Sokoto": {
+    "t_ha": 1.294,
+    "low_t_ha": 1.106,
+    "high_t_ha": 1.513,
+    "has_local_records": true
+   },
+   "Taraba": {
+    "t_ha": 1.036,
+    "low_t_ha": 0.886,
+    "high_t_ha": 1.211,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 1.006,
+    "low_t_ha": 0.86,
+    "high_t_ha": 1.177,
+    "has_local_records": true
+   },
+   "Zamfara": {
+    "t_ha": 1.225,
+    "low_t_ha": 1.048,
+    "high_t_ha": 1.433,
+    "has_local_records": true
+   }
+  },
+  "tomato": {
+   "Abia": {
+    "t_ha": 0.66,
+    "low_t_ha": 0.37,
+    "high_t_ha": 1.178,
+    "has_local_records": true
+   },
+   "Adamawa": {
+    "t_ha": 4.44,
+    "low_t_ha": 2.488,
+    "high_t_ha": 7.922,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 4.826,
+    "low_t_ha": 2.705,
+    "high_t_ha": 8.612,
+    "has_local_records": false
+   },
+   "Anambra": {
+    "t_ha": 2.091,
+    "low_t_ha": 1.172,
+    "high_t_ha": 3.732,
+    "has_local_records": true
+   },
+   "Bauchi": {
+    "t_ha": 7.139,
+    "low_t_ha": 4.001,
+    "high_t_ha": 12.739,
+    "has_local_records": true
+   },
+   "Bayelsa": {
+    "t_ha": 2.578,
+    "low_t_ha": 1.445,
+    "high_t_ha": 4.6,
+    "has_local_records": false
+   },
+   "Benue": {
+    "t_ha": 4.111,
+    "low_t_ha": 2.304,
+    "high_t_ha": 7.335,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 12.814,
+    "low_t_ha": 7.181,
+    "high_t_ha": 22.864,
+    "has_local_records": true
+   },
+   "Cross River": {
+    "t_ha": 4.49,
+    "low_t_ha": 2.516,
+    "high_t_ha": 8.011,
+    "has_local_records": true
+   },
+   "Delta": {
+    "t_ha": 1.761,
+    "low_t_ha": 0.987,
+    "high_t_ha": 3.142,
+    "has_local_records": true
+   },
+   "Ebonyi": {
+    "t_ha": 1.631,
+    "low_t_ha": 0.914,
+    "high_t_ha": 2.911,
+    "has_local_records": true
+   },
+   "Edo": {
+    "t_ha": 0.954,
+    "low_t_ha": 0.535,
+    "high_t_ha": 1.703,
+    "has_local_records": true
+   },
+   "Ekiti": {
+    "t_ha": 1.818,
+    "low_t_ha": 1.019,
+    "high_t_ha": 3.244,
+    "has_local_records": true
+   },
+   "Enugu": {
+    "t_ha": 1.108,
+    "low_t_ha": 0.621,
+    "high_t_ha": 1.978,
+    "has_local_records": true
+   },
+   "FCT": {
+    "t_ha": 2.621,
+    "low_t_ha": 1.469,
+    "high_t_ha": 4.677,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 14.614,
+    "low_t_ha": 8.19,
+    "high_t_ha": 26.077,
+    "has_local_records": true
+   },
+   "Imo": {
+    "t_ha": 2.726,
+    "low_t_ha": 1.528,
+    "high_t_ha": 4.864,
+    "has_local_records": true
+   },
+   "Jigawa": {
+    "t_ha": 4.671,
+    "low_t_ha": 2.618,
+    "high_t_ha": 8.335,
+    "has_local_records": true
+   },
+   "Kaduna": {
+    "t_ha": 9.096,
+    "low_t_ha": 5.098,
+    "high_t_ha": 16.231,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 6.858,
+    "low_t_ha": 3.844,
+    "high_t_ha": 12.238,
+    "has_local_records": true
+   },
+   "Katsina": {
+    "t_ha": 3.58,
+    "low_t_ha": 2.006,
+    "high_t_ha": 6.388,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 1.973,
+    "low_t_ha": 1.106,
+    "high_t_ha": 3.52,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 3.875,
+    "low_t_ha": 2.172,
+    "high_t_ha": 6.915,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 2.669,
+    "low_t_ha": 1.496,
+    "high_t_ha": 4.763,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 1.542,
+    "low_t_ha": 0.864,
+    "high_t_ha": 2.751,
+    "has_local_records": true
+   },
+   "Nasarawa": {
+    "t_ha": 3.314,
+    "low_t_ha": 1.857,
+    "high_t_ha": 5.914,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 8.089,
+    "low_t_ha": 4.533,
+    "high_t_ha": 14.433,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 5.903,
+    "low_t_ha": 3.308,
+    "high_t_ha": 10.534,
+    "has_local_records": true
+   },
+   "Ondo": {
+    "t_ha": 2.785,
+    "low_t_ha": 1.561,
+    "high_t_ha": 4.97,
+    "has_local_records": true
+   },
+   "Osun": {
+    "t_ha": 1.196,
+    "low_t_ha": 0.67,
+    "high_t_ha": 2.134,
+    "has_local_records": true
+   },
+   "Oyo": {
+    "t_ha": 2.024,
+    "low_t_ha": 1.134,
+    "high_t_ha": 3.611,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 3.334,
+    "low_t_ha": 1.868,
+    "high_t_ha": 5.948,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 3.769,
+    "low_t_ha": 2.112,
+    "high_t_ha": 6.725,
+    "has_local_records": false
+   },
+   "Sokoto": {
+    "t_ha": 8.078,
+    "low_t_ha": 4.527,
+    "high_t_ha": 14.414,
+    "has_local_records": true
+   },
+   "Taraba": {
+    "t_ha": 5.881,
+    "low_t_ha": 3.296,
+    "high_t_ha": 10.494,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 8.891,
+    "low_t_ha": 4.983,
+    "high_t_ha": 15.865,
+    "has_local_records": true
+   },
+   "Zamfara": {
+    "t_ha": 5.936,
+    "low_t_ha": 3.327,
+    "high_t_ha": 10.591,
+    "has_local_records": true
+   }
+  },
+  "yam": {
+   "Abia": {
+    "t_ha": 7.731,
+    "low_t_ha": 6.051,
+    "high_t_ha": 9.879,
+    "has_local_records": true
+   },
+   "Adamawa": {
+    "t_ha": 7.246,
+    "low_t_ha": 5.671,
+    "high_t_ha": 9.259,
+    "has_local_records": true
+   },
+   "Akwa Ibom": {
+    "t_ha": 7.565,
+    "low_t_ha": 5.92,
+    "high_t_ha": 9.666,
+    "has_local_records": true
+   },
+   "Anambra": {
+    "t_ha": 6.884,
+    "low_t_ha": 5.387,
+    "high_t_ha": 8.796,
+    "has_local_records": true
+   },
+   "Bauchi": {
+    "t_ha": 8.978,
+    "low_t_ha": 7.027,
+    "high_t_ha": 11.472,
+    "has_local_records": false
+   },
+   "Bayelsa": {
+    "t_ha": 3.677,
+    "low_t_ha": 2.878,
+    "high_t_ha": 4.699,
+    "has_local_records": true
+   },
+   "Benue": {
+    "t_ha": 14.141,
+    "low_t_ha": 11.067,
+    "high_t_ha": 18.069,
+    "has_local_records": true
+   },
+   "Borno": {
+    "t_ha": 12.166,
+    "low_t_ha": 9.521,
+    "high_t_ha": 15.545,
+    "has_local_records": false
+   },
+   "Cross River": {
+    "t_ha": 9.624,
+    "low_t_ha": 7.532,
+    "high_t_ha": 12.298,
+    "has_local_records": true
+   },
+   "Delta": {
+    "t_ha": 10.038,
+    "low_t_ha": 7.856,
+    "high_t_ha": 12.825,
+    "has_local_records": true
+   },
+   "Ebonyi": {
+    "t_ha": 6.305,
+    "low_t_ha": 4.935,
+    "high_t_ha": 8.057,
+    "has_local_records": true
+   },
+   "Edo": {
+    "t_ha": 7.515,
+    "low_t_ha": 5.882,
+    "high_t_ha": 9.603,
+    "has_local_records": true
+   },
+   "Ekiti": {
+    "t_ha": 7.755,
+    "low_t_ha": 6.069,
+    "high_t_ha": 9.908,
+    "has_local_records": true
+   },
+   "Enugu": {
+    "t_ha": 11.763,
+    "low_t_ha": 9.206,
+    "high_t_ha": 15.03,
+    "has_local_records": true
+   },
+   "FCT": {
+    "t_ha": 7.713,
+    "low_t_ha": 6.037,
+    "high_t_ha": 9.855,
+    "has_local_records": true
+   },
+   "Gombe": {
+    "t_ha": 13.169,
+    "low_t_ha": 10.307,
+    "high_t_ha": 16.827,
+    "has_local_records": false
+   },
+   "Imo": {
+    "t_ha": 4.873,
+    "low_t_ha": 3.814,
+    "high_t_ha": 6.226,
+    "has_local_records": true
+   },
+   "Jigawa": {
+    "t_ha": 9.188,
+    "low_t_ha": 7.191,
+    "high_t_ha": 11.739,
+    "has_local_records": false
+   },
+   "Kaduna": {
+    "t_ha": 13.795,
+    "low_t_ha": 10.797,
+    "high_t_ha": 17.627,
+    "has_local_records": true
+   },
+   "Kano": {
+    "t_ha": 10.952,
+    "low_t_ha": 8.571,
+    "high_t_ha": 13.994,
+    "has_local_records": false
+   },
+   "Katsina": {
+    "t_ha": 2.411,
+    "low_t_ha": 1.887,
+    "high_t_ha": 3.081,
+    "has_local_records": true
+   },
+   "Kebbi": {
+    "t_ha": 5.542,
+    "low_t_ha": 4.338,
+    "high_t_ha": 7.082,
+    "has_local_records": true
+   },
+   "Kogi": {
+    "t_ha": 9.601,
+    "low_t_ha": 7.514,
+    "high_t_ha": 12.268,
+    "has_local_records": true
+   },
+   "Kwara": {
+    "t_ha": 8.952,
+    "low_t_ha": 7.006,
+    "high_t_ha": 11.438,
+    "has_local_records": true
+   },
+   "Lagos": {
+    "t_ha": 2.673,
+    "low_t_ha": 2.092,
+    "high_t_ha": 3.415,
+    "has_local_records": true
+   },
+   "Nasarawa": {
+    "t_ha": 17.893,
+    "low_t_ha": 14.004,
+    "high_t_ha": 22.863,
+    "has_local_records": true
+   },
+   "Niger": {
+    "t_ha": 17.014,
+    "low_t_ha": 13.316,
+    "high_t_ha": 21.74,
+    "has_local_records": true
+   },
+   "Ogun": {
+    "t_ha": 7.528,
+    "low_t_ha": 5.892,
+    "high_t_ha": 9.619,
+    "has_local_records": true
+   },
+   "Ondo": {
+    "t_ha": 12.005,
+    "low_t_ha": 9.396,
+    "high_t_ha": 15.339,
+    "has_local_records": true
+   },
+   "Osun": {
+    "t_ha": 10.804,
+    "low_t_ha": 8.456,
+    "high_t_ha": 13.805,
+    "has_local_records": true
+   },
+   "Oyo": {
+    "t_ha": 6.046,
+    "low_t_ha": 4.732,
+    "high_t_ha": 7.726,
+    "has_local_records": true
+   },
+   "Plateau": {
+    "t_ha": 11.913,
+    "low_t_ha": 9.323,
+    "high_t_ha": 15.221,
+    "has_local_records": true
+   },
+   "Rivers": {
+    "t_ha": 5.004,
+    "low_t_ha": 3.917,
+    "high_t_ha": 6.394,
+    "has_local_records": true
+   },
+   "Sokoto": {
+    "t_ha": 12.118,
+    "low_t_ha": 9.484,
+    "high_t_ha": 15.483,
+    "has_local_records": false
+   },
+   "Taraba": {
+    "t_ha": 11.609,
+    "low_t_ha": 9.086,
+    "high_t_ha": 14.834,
+    "has_local_records": true
+   },
+   "Yobe": {
+    "t_ha": 11.123,
+    "low_t_ha": 8.705,
+    "high_t_ha": 14.213,
+    "has_local_records": false
+   },
+   "Zamfara": {
+    "t_ha": 9.225,
+    "low_t_ha": 7.22,
+    "high_t_ha": 11.787,
+    "has_local_records": true
+   }
+  }
+ }
+}

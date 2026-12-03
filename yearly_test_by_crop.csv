@@ -1,0 +1,9 @@
+crop,n,current_rules_pct,past_average_pct,trained_model_pct,range_inside_pct
+cassava,283.0,71.5,49.6,19.0,83.4
+groundnut,278.0,38.2,21.5,16.1,86.7
+maize,330.0,43.8,22.9,10.6,87.9
+millet,187.0,38.8,19.0,12.4,88.2
+rice,370.0,36.9,18.3,10.6,88.1
+sorghum,195.0,38.5,16.7,11.5,83.1
+tomato,298.0,83.9,54.9,35.6,76.2
+yam,234.0,56.9,25.4,16.4,89.7
